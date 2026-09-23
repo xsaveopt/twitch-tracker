@@ -28,8 +28,8 @@ describe("routes with a subpathed RSS_PATH", () => {
     });
   });
 
-  it("serves health under the derived subpath", async () => {
-    const response = await fetch(`${base}/blabla/health`);
+  it("serves health under RSS_PATH plus /health", async () => {
+    const response = await fetch(`${base}/blabla/rss/health`);
     const body = await response.text();
 
     assert.equal(response.status, 200);
